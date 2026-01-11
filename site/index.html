@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeNedir.com | Bilgi Arşivi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="geleceği keşfedin. Kuantum bilgisayarlardan CBDC'ye, nöro-protezlerden döngüsel ekonomiye kadar bilim, teknoloji, sağlık ve finans dünyasının en güncel kavramları ve derinlemesine analizleri.">
+    <meta name="keywords" content="gelecek teknolojileri, 2026 ekonomi trendleri, dijital devlet parası, kuantum bilişim, nöromorfik çipler, biyo-teknoloji, uzay madenciliği, merkeziyetsiz finans, DeFi, yapay genel zeka, AGI, sürdürülebilir bilim, yenilenebilir enerji sistemleri, robotik cerrahi, transhümanizm, teknoloji sözlüğü">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="revisit-after" content="1 days">
+    <meta name="author" content="Gelecek Vizyonu Projesi">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Geleceğin Rehberi: Bilgi Bankası 2026">
+    <meta property="og:description" content="Teknoloji, Bilim, Sağlık ve Ekonomi alanında dünyanın en kapsamlı gelecek terimleri sözlüğü.">
+    <meta property="og:url" content="https://seninsiteninadresi.com">
+    <meta property="og:site_name" content="Gelecek Vizyonu Bilgi Bankası">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gelecek Burada Başlıyor: Yeni Kavramlar">
+    <meta name="twitter:description" content="Bilimden ekonomiye, teknolojiden sağlığa tüm gelecek trendleri tek bir platformda.">
+
+    <style>
+        :root { --p: #6366f1; --bg: #f8fafc; }
+        body { font-family: 'Outfit', sans-serif; background: var(--bg); margin: 0; padding-bottom: 50px; }
+        
+        /* Header & Search */
+        .header { background: white; padding: 25px; text-align: center; border-bottom: 2px solid #eee; position: sticky; top: 0; z-index: 1000; }
+        .logo { font-size: 28px; font-weight: 800; color: var(--p); text-decoration: none; display: block; margin-bottom: 10px; }
+        .search-box { max-width: 500px; margin: 10px auto; width: 90%; padding: 12px 20px; border-radius: 50px; border: 2px solid #ddd; outline: none; font-size: 16px; transition: 0.3s; }
+        .search-box:focus { border-color: var(--p); box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1); }
+
+        /* Kategoriler */
+        .categories { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .cat-btn { padding: 8px 15px; border-radius: 20px; border: 1px solid #ddd; background: white; cursor: pointer; font-size: 13px; transition: 0.3s; font-weight: 600; color: #64748b; }
+        .cat-btn.active, .cat-btn:hover { background: var(--p); color: white; border-color: var(--p); }
+
+        /* Kartlar */
+        .container { max-width: 800px; margin: 20px auto; padding: 0 20px; }
+        .card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 12px; border: 1px solid #eee; cursor: pointer; transition: 0.3s; position: relative; }
+        .card:hover { border-color: var(--p); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .card-head { display: flex; align-items: center; gap: 12px; font-weight: 700; color: #1e293b; }
+        .card-tag { position: absolute; right: 15px; font-size: 10px; background: #f1f5f9; padding: 4px 8px; border-radius: 10px; color: #94a3b8; text-transform: uppercase; }
+        .content { max-height: 0; opacity: 0; overflow: hidden; transition: 0.3s; color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+        .card.active .content { max-height: 500px; opacity: 1; padding-top: 10px; margin-top: 10px; border-top: 1px solid #f1f5f9; }
+        .icon { color: var(--p); width: 25px; text-align: center; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <noscript>
+    <div style="background-color: #fff4e5; color: #664d03; padding: 12px; text-align: center; font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 14px; border-bottom: 2px solid #ffe69c; position: relative; z-index: 9999;">
+        <span style="margin-right: 8px;">⚠️</span> 
+        <strong>Sistem Notu:</strong> Tarayıcınızda JavaScript kapalı olduğu için <strong>içerikler</strong> listelenemiyor. İçerikleri görmek için lütfen JavaScript'i aktif edin.
+    </div>
+</noscript>
+
+<div class="header">
+    <a href="#" class="logo">NeNedir.com</a>
+    <input type="text" id="searchInput" class="search-box" oninput="filtrele()" placeholder="konu içinde arayın...">
+    
+    <div class="categories">
+        <button class="cat-btn active" onclick="kategoriFiltre('Hepsi', this)">Hepsi</button>
+        <button class="cat-btn" onclick="kategoriFiltre('Teknoloji', this)">Teknoloji</button>
+        <button class="cat-btn" onclick="kategoriFiltre('Bilim', this)">Bilim</button>
+        <button class="cat-btn" onclick="kategoriFiltre('Sağlık', this)">Sağlık</button>
+        <button class="cat-btn" onclick="kategoriFiltre('Ekonomi', this)">Ekonomi</button>
+    </div>
+</div>
+
+<div class="container" id="mainContainer"></div>
+
+<script>
+    // 1. VERİ BANKASI (260 KONU)
+    const bilgiBankasi = [
+        // TEKNOLOJİ (Orijinal + Yeni Eklenenler)
+        { ad: "Nöromorfik Çipler", kat: "Teknoloji", bilgi: "İnsan beynindeki nöron yapısını taklit eden, AI işlemlerini çok düşük enerjiyle ve devasa hızda yapan işlemcilerdir.", ikon: "fa-microchip" },
+        { ad: "Kuantum Noktaları", kat: "Teknoloji", bilgi: "Işığı çok hassas renklerde yayan, tıbbi görüntülemeden ultra parlak ekranlara kadar kullanılan nano ölçekli kristallerdir.", ikon: "fa-circle-nodes" },
+        { ad: "Li-Fi", kat: "Teknoloji", bilgi: "Radyo dalgaları yerine LED ışıklarını kullanarak veri transferi yapan, Wi-Fi'dan çok daha hızlı ve güvenli olan teknolojidir.", ikon: "fa-lightbulb" },
+        { ad: "Sıvı Metal Elektronik", kat: "Teknoloji", bilgi: "Oda sıcaklığında sıvı halde olan metallerle yapılan, kendi kendini onarabilen ve şekil değiştirebilen devre sistemleridir.", ikon: "fa-droplet" },
+        { ad: "Fotonik Bilgisayarlar", kat: "Teknoloji", bilgi: "Elektronlar yerine fotonları (ışığı) kullanarak işlem yapan, ısınma sorunu olmayan ultra hızlı bilgisayarlardır.", ikon: "fa-bolt-lightning" },
+        { ad: "Semantik Web (Web 4.0)", kat: "Teknoloji", bilgi: "Makinelerin veriyi sadece okumakla kalmayıp 'anlamlandırdığı', yapay zeka ile tam entegre internet evresidir.", ikon: "fa-diagram-project" },
+        { ad: "Hiperspeed Raylı Sistemler", kat: "Teknoloji", bilgi: "Vakum tünelleri içinde sürtünmesiz hareket ederek ses hızına yakın ulaşım sağlayan yeni nesil tren teknolojisidir.", ikon: "fa-train-subway" },
+        { ad: "4D Yazıcılar", kat: "Teknoloji", bilgi: "3D yazıcıyla basılan nesnelerin; zaman veya sıcaklık gibi dış etkenlerle şekil değiştirebildiği üretim teknolojisidir.", ikon: "fa-cubes-stacked" },
+        { ad: "Biyoset", kat: "Teknoloji", bilgi: "Bilgisayar yazılımı ile biyolojik sistemleri birleştiren, veri saklamak için DNA moleküllerini kullanan depolama birimidir.", ikon: "fa-dna" },
+        { ad: "Dijital Koku Teknolojisi", kat: "Teknoloji", bilgi: "Dijital sinyalleri kullanarak yapay kokular üreten ve VR deneyimine koku duyusunu ekleyen donanımlardır.", ikon: "fa-wind" },
+        { ad: "Otonom Gemiler", kat: "Teknoloji", bilgi: "Yapay zeka ve sensörler yardımıyla kaptansız olarak okyanusları aşabilen akıllı yük gemileridir.", ikon: "fa-ship" },
+        { ad: "Pico-Projenksiyon", kat: "Teknoloji", bilgi: "Akıllı telefonlara sığacak kadar küçük olan ve her yüzeyi ekrana dönüştürebilen mikro projeksiyon sistemidir.", ikon: "fa-video" },
+        { ad: "Sanal Asistan Duygu Analizi", kat: "Teknoloji", bilgi: "Yapay zekanın ses tonu ve yüz ifadesinden kullanıcının modunu anlayıp ona göre tepki vermesi teknolojisidir.", ikon: "fa-face-smile-beam" },
+        { ad: "Kuantum RAM", kat: "Teknoloji", bilgi: "Kuantum bilgisayarlarda veriyi süperpozisyon durumunda kısa süreli saklayabilen bellek ünitesidir.", ikon: "fa-memory" },
+        { ad: "Sıvı Soğutmalı Çipler", kat: "Teknoloji", bilgi: "Mikro kanallar aracılığıyla doğrudan işlemci çekirdekleri içinden sıvı geçirerek soğutma sağlayan sistemdir.", ikon: "fa-faucet-drip" },
+        { ad: "DNA Veri Depolama", kat: "Teknoloji", bilgi: "Sentetik DNA moleküllerini kullanarak veriyi binlerce yıl saklayabilen biyolojik teknolojidir.", ikon: "fa-database" },
+        { ad: "Hiperspektral Görüntüleme", kat: "Teknoloji", bilgi: "Işığın tüm spektrumunu analiz ederek nesnelerin kimyasal yapısını çözen kamera sistemidir.", ikon: "fa-eye" },
+        { ad: "Grafen Bataryalar", kat: "Teknoloji", bilgi: "Lityum iyon pillere göre 5 kat daha hızlı şarj olan karbon tabanlı enerji birimidir.", ikon: "fa-battery-full" },
+        { ad: "Swarms (Robot Sürüleri)", kat: "Teknoloji", bilgi: "Binlerce küçük robotun tek bir beyin gibi hareket ederek karmaşık görevleri yapmasıdır.", ikon: "fa-locust" },
+        { ad: "Plazma İtki Sistemleri", kat: "Teknoloji", bilgi: "Gazı iyonlaştırarak plazma haline getiren ve elektrikle hızlandırarak itki sağlayan motordur.", ikon: "fa-bolt-lightning" },
+        { ad: "Edge AI", kat: "Teknoloji", bilgi: "Yapay zekanın veriyi buluta göndermeden doğrudan cihaz üzerinde işlemesidir.", ikon: "fa-microchip" },
+        { ad: "Akıllı Camlar", kat: "Teknoloji", bilgi: "Elektrik akımıyla şeffaflığı değişen veya enerji üreten teknolojik camlardır.", ikon: "fa-window-maximize" },
+        { ad: "Biyometrik Ödeme", kat: "Teknoloji", bilgi: "Kart yerine avuç içi damar izi veya retina taramasıyla yapılan güvenli ödeme yöntemidir.", ikon: "fa-hand-pointer" },
+        { ad: "Akustik Levitation", kat: "Teknoloji", bilgi: "Ses dalgalarını kullanarak nesneleri havada tutma ve hareket ettirme teknolojisidir.", ikon: "fa-volume-high" },
+        { ad: "Moleküler Montajcılar", kat: "Teknoloji", bilgi: "Maddeleri atom atom dizerek istenilen nesneyi sıfırdan inşa edebilen nano robotlardır.", ikon: "fa-puzzle-piece" },
+        { ad: "Hücresel Tarım", kat: "Teknoloji", bilgi: "Hayvan yetiştirmeden laboratuvar ortamında hücrelerden gerçek et ve süt üretme teknolojisidir.", ikon: "fa-flask" },
+        { ad: "Holografik Veri Depolama", kat: "Teknoloji", bilgi: "Veriyi kristallerin içine üç boyutlu olarak kaydeden yüksek kapasiteli sistemdir.", ikon: "fa-cube" },
+        { ad: "Yazılım Tanımlı Radyo", kat: "Teknoloji", bilgi: "Donanım yerine yazılım kullanarak tüm kablosuz sinyalleri işleyebilen haberleşme sistemidir.", ikon: "fa-radio" },
+        { ad: "Otonom Drone Filoları", kat: "Teknoloji", bilgi: "Lojistik sektöründe insan müdahalesi olmadan paket dağıtan uçan sistemlerdir.", ikon: "fa-helicopter" },
+        { ad: "Giyilebilir Eksoskeleton", kat: "Teknoloji", bilgi: "İşçilerin ağır yükleri yorulmadan taşımasını sağlayan motorlu dış iskeletlerdir.", ikon: "fa-person-rays" },
+        { ad: "Hizmet Olarak Robot (RaaS)", kat: "Teknoloji", bilgi: "Şirketlerin robot satın almak yerine ihtiyacı kadar kiraladığı iş modelidir.", ikon: "fa-robot" },
+        { ad: "Kuantum Sensörler", kat: "Teknoloji", bilgi: "Yerin altındaki madenleri veya beyin sinyallerini atomik hassasiyette ölçen cihazlardır.", ikon: "fa-compass" },
+        { ad: "Görünmezlik Pelerini", kat: "Teknoloji", bilgi: "Işığı nesnenin etrafından bükerek nesneyi görünmez kılan özel yapay malzemelerdir.", ikon: "fa-ghost" },
+        { ad: "Biyonik Göz", kat: "Teknoloji", bilgi: "Retinaya takılan çiplerle görüntüyü doğrudan beyne ileten implant sistemidir.", ikon: "fa-eye-low-vision" },
+        { ad: "Termofotovoltaik", kat: "Teknoloji", bilgi: "Isıyı doğrudan elektriğe dönüştüren, endüstriyel atık ısıyı geri kazanan sistemdir.", ikon: "fa-fire" },
+        { ad: "Kablosuz Enerji Transferi", kat: "Teknoloji", bilgi: "Elektriği mikrodalga veya lazer kullanarak uzak mesafelere iletme teknolojisidir.", ikon: "fa-bolt" },
+        { ad: "Kendi Kendini Onaran Beton", kat: "Teknoloji", bilgi: "İçindeki bakteriler sayesinde çatlakları kireç taşıyla kapatan inşaat malzemesidir.", ikon: "fa-trowel-bricks" },
+        { ad: "Optogenetik", kat: "Teknoloji", bilgi: "Işık kullanarak beyindeki canlı nöronları kontrol etmeyi amaçlayan teknolojidir.", ikon: "fa-lightbulb" },
+        { ad: "Nöromorfik Sensörler", kat: "Teknoloji", bilgi: "Görüntüyü kare kare değil, sadece değişimleri algılayarak işleyen, insan gözü gibi çalışan ultra hızlı sensörlerdir.", ikon: "fa-eye-dropper" },
+        { ad: "Kuantum Anahtar Dağıtımı", kat: "Teknoloji", bilgi: "Veri transferini kuantum fiziği ile şifreleyen, dinlenmesi fiziksel olarak imkansız olan siber güvenlik sistemidir.", ikon: "fa-key" },
+        { ad: "Hücresel V2X", kat: "Teknoloji", bilgi: "Araçların trafik ışıkları, yayalar ve diğer araçlarla 5G üzerinden milisaniyelik hızla haberleşmesini sağlayan ağdır.", ikon: "fa-tower-broadcast" },
+        { ad: "Sıvı Piller", kat: "Teknoloji", bilgi: "Tamamen sıvı metallerden oluşan, şebeke ölçeğinde enerji depolayabilen ve 20 yıl ömrü olan dev bataryalardır.", ikon: "fa-vial" },
+        { ad: "Biyosentetik Robotlar", kat: "Teknoloji", bilgi: "Canlı kas dokuları ile mekanik parçaların birleştiği, kendi kendini iyileştirebilen hibrit robot türleridir.", ikon: "fa-microchip" },
+        { ad: "Moleküler İletişim", kat: "Teknoloji", bilgi: "Radyo dalgası yerine kimyasal sinyaller kullanarak vücut içinde veya su altında veri ileten teknolojidir.", ikon: "fa-vials" },
+        { ad: "Holografik Teleprezens", kat: "Teknoloji", bilgi: "Kişinin 3 boyutlu görüntüsünü gerçek zamanlı olarak başka bir mekana yansıtan ileri düzey toplantı teknolojisidir.", ikon: "fa-user-group" },
+        { ad: "Süper-Akıllı Malzemeler", kat: "Teknoloji", bilgi: "Hasar aldığında moleküler düzeyde sinyal gönderen ve kendi zayıf noktalarını onaran yapı malzemeleridir.", ikon: "fa-hammer" },
+        { ad: "Otonom Hava Taksi Portları", kat: "Teknoloji", bilgi: "Şehir içi dikey iniş kalkış yapan elektrikli araçlar için tasarlanmış akıllı istasyon ağlarıdır.", ikon: "fa-plane-up" },
+        { ad: "Lazerle Veri Temizleme", kat: "Teknoloji", bilgi: "Eski uydulardaki verileri lazer kullanarak uzaktan imha eden uzay güvenliği teknolojisidir.", ikon: "fa-bolt" },
+        { ad: "4D Biyo-Baskı", kat: "Teknoloji", bilgi: "Basıldıktan sonra vücut ısısı veya pH ile şekil değiştirerek organa uyum sağlayan canlı doku üretimidir.", ikon: "fa-dna" },
+        { ad: "Nano-Dronlar", kat: "Teknoloji", bilgi: "Böcek boyutunda, kapalı alanlarda keşif ve haritalama yapabilen minyatür uçuş sistemleridir.", ikon: "fa-bug" },
+        { ad: "Fotonik Çipler", kat: "Teknoloji", bilgi: "Veriyi elektrik akımı yerine ışıkla işleyen, ısınma problemini tamamen ortadan kaldıran işlemcilerdir.", ikon: "fa-lightbulb" },
+        { ad: "Akıllı Toz (Smart Dust)", kat: "Teknoloji", bilgi: "Ortamdaki ısı, ışık ve titreşimi ölçüp kablosuz ağ kuran kum tanesi büyüklüğündeki mikro sensörlerdir.", ikon: "fa-wind" },
+        { ad: "Yapay Genel Zeka (AGI) Testleri", kat: "Teknoloji", bilgi: "Zekanın insan seviyesine ulaşıp ulaşmadığını ölçen, Turing testinden daha ileri düzey mantık sınavlarıdır.", ikon: "fa-brain" },
+        { ad: "Grafen Hoparlörler", kat: "Teknoloji", bilgi: "Dünyanın en ince malzemesi olan grafenden yapılan, kristal netliğinde ses veren enerji cimrisi sürücülerdir.", ikon: "fa-volume-up" },
+        { ad: "Derin Deniz Robotları", kat: "Teknoloji", bilgi: "10.000 metre basınç altında çalışabilen, okyanus tabanında maden arayan dayanıklı makinelerdir.", ikon: "fa-water" },
+        { ad: "Dijital Miras Yönetimi", kat: "Teknoloji", bilgi: "Kişinin ölümünden sonra sosyal medya ve kripto varlıklarını otomatik yöneten yapay zeka vasiyetleridir.", ikon: "fa-monument" },
+        { ad: "Görünmez Güneş Panelleri", kat: "Teknoloji", bilgi: "Pencere camlarına kaplanan ve şeffaflığı bozmadan elektrik üreten ultra ince filmlerdir.", ikon: "fa-solar-panel" },
+        { ad: "Esnek Ekranlı Giyisiler", kat: "Teknoloji", bilgi: "Kumaşa entegre edilen, renk ve desen değiştirebilen veya veri yansıtan tekstil ürünleridir.", ikon: "fa-shirt" },
+        { ad: "Robotik Atık Ayıklama", kat: "Teknoloji", bilgi: "Çöpleri moleküler düzeyde analiz edip ham maddelerine ayıran yüksek hızlı geri dönüşüm hatlarıdır.", ikon: "fa-recycle" },
+        { ad: "Termoelektrik Boyalar", kat: "Teknoloji", bilgi: "Bina duvarlarına sürüldüğünde dışarıdaki ısı farkından elektrik üreten özel kaplamalardır.", ikon: "fa-paint-roller" },
+        { ad: "Kuantum Pusulalar", kat: "Teknoloji", bilgi: "GPS sinyali olmayan yerlerde (yeraltı, deniz altı) atomik hassasiyetle konum belirleyen cihazlardır.", ikon: "fa-location-crosshairs" },
+        { ad: "Hiper-Otomasyon", kat: "Teknoloji", bilgi: "Bir şirketteki tüm karar süreçlerinin yapay zeka tarafından uçtan uca yönetilmesi sürecidir.", ikon: "fa-network-wired" },
+        { ad: "Optik Cımbızlar", kat: "Teknoloji", bilgi: "Lazer ışığı kullanarak hücreleri veya atomları fiziksel temas olmadan hareket ettiren teknolojidir.", ikon: "fa-hand-pointer" },
+        { ad: "Sıvı Kristal Lensler", kat: "Teknoloji", bilgi: "Gözün odak noktasına göre milisaniyeler içinde kırıcılığı değişen akıllı gözlük camlarıdır.", ikon: "fa-glasses" },
+        { ad: "Uzay Tabanlı İnternet Ağları", kat: "Teknoloji", bilgi: "Alçak yörüngedeki binlerce uydunun birleşerek dünyanın her yerine fiber hızında internet sunmasıdır.", ikon: "fa-satellite" },
+        { ad: "Yapay Sinir Ağı Sıkıştırma", kat: "Teknoloji", bilgi: "Dev yapay zeka modellerini performanstan ödün vermeden telefonlara sığacak kadar küçültme işlemidir.", ikon: "fa-compress" },
+        { ad: "Biyometrik Kriptografi", kat: "Teknoloji", bilgi: "Şifre anahtarını doğrudan kişinin kalp atışı veya beyin dalgasıyla eşleştiren güvenlik katmanıdır.", ikon: "fa-fingerprint" },
+        { ad: "Düşük Gecikmeli 6G", kat: "Teknoloji", bilgi: "Terahertz frekanslarını kullanarak veriyi neredeyse ışık hızında ileten 2030'un iletişim standardıdır.", ikon: "fa-signal" },
+        
+        // BİLİM
+        { ad: "Nükleer Termal Roketler", kat: "Bilim", bilgi: "Mars yolculuğunu 3 aya indirebilecek verimli nükleer roket motorlarıdır.", ikon: "fa-rocket" },
+        { ad: "Lazer Füzyonu", kat: "Bilim", bilgi: "Atomları birleştirerek yıldızlardaki gibi temiz ve sınırsız enerji üretme yöntemidir.", ikon: "fa-sun" },
+        { ad: "Karanlık Madde Dedektörleri", kat: "Bilim", bilgi: "Yerin altında evrenin kayıp kütlesini yakalamaya çalışan hassas sistemlerdir.", ikon: "fa-microscope" },
+        { ad: "Yerçekimi Dalgaları", kat: "Bilim", bilgi: "Kara delik çarpışmalarının uzay-zaman dokusunda oluşturduğu titreşimlerdir.", ikon: "fa-wave-square" },
+        { ad: "Ekstremofiller", kat: "Bilim", bilgi: "Ölümcül ortamlarda yaşayabilen, dünya dışı yaşam arayışına ışık tutan canlılardır.", ikon: "fa-bug" },
+        { ad: "Sentetik Embriyolar", kat: "Bilim", bilgi: "Sperm kullanmadan kök hücrelerden laboratuvarda geliştirilen canlı dokulardır.", ikon: "fa-seedling" },
+        { ad: "Atosaniye Bilimi", kat: "Bilim", bilgi: "Elektronların hareketini izleyebilecek kadar kısa zaman dilimlerini inceleyen fiziktir.", ikon: "fa-stopwatch-20" },
+        { ad: "Biyo-Hacking", kat: "Bilim", bilgi: "Bireylerin kendi biyolojilerini teknolojiyle optimize ederek kapasite artırma çabasıdır.", ikon: "fa-user-gear" },
+        { ad: "Okyanus Karbon Tutma", kat: "Bilim", bilgi: "Deniz suyundaki fazla CO2'yi mineralleştirerek okyanus tabanında saklamaktır.", ikon: "fa-water" },
+        { ad: "Teleskopik Lensler", kat: "Bilim", bilgi: "Görüşü bir kartalınki kadar keskinleştirebilen mikro optik implantlardır.", ikon: "fa-eye" },
+        { ad: "Süperiletkenler", kat: "Bilim", bilgi: "Elektriği sıfır dirençle ileten ve mıknatısları havada tutan özel maddelerdir.", ikon: "fa-magnet" },
+        { ad: "Yapay Fotosentez", kat: "Bilim", bilgi: "Güneş ışığıyla sudan hidrojen ve karbondioksitten yakıt üreten sistemlerdir.", ikon: "fa-leaf" },
+        { ad: "Astrobiyoloji", kat: "Bilim", bilgi: "Evrendeki yaşamın kökenini ve dünya dışı yaşam olasılığını araştıran bilimdir.", ikon: "fa-shuttle-space" },
+        { ad: "Karanlık Madde Halosu", kat: "Bilim", bilgi: "Galaksileri çevreleyen ve onları bir arada tutan görünmez madde yapısıdır.", ikon: "fa-circle-dot" },
+        { ad: "Nötrino Astronomisi", kat: "Bilim", bilgi: "Hayalet parçacıkları kullanarak evrenin gizli bölgelerini inceleyen bilimdir.", ikon: "fa-atom" },
+        { ad: "Europa Okyanusları", kat: "Bilim", bilgi: "Jüpiter'in uydusunun buz tabakası altındaki yaşam barındırabilecek denizlerdir.", ikon: "fa-water" },
+        { ad: "Paleogenetik", kat: "Bilim", bilgi: "Fosillerden DNA çıkararak nesli tükenmiş canlıları inceleyen bilimdir.", ikon: "fa-dna" },
+        { ad: "Kuantum Biyoloji", kat: "Bilim", bilgi: "Fotosentez gibi süreçlerde kuantum mekaniğinin etkilerini inceleyen alandır.", ikon: "fa-leaf" },
+        { ad: "Gezegen Savunma Sistemi", kat: "Bilim", bilgi: "Asteroitleri saptayıp yörüngelerini değiştirmeyi amaçlayan savunma protokolüdür.", ikon: "fa-shield" },
+        { ad: "Atmosferik Su Hasadı", kat: "Bilim", bilgi: "Havadaki nemi düşük enerjiyle içme suyuna dönüştüren yöntemdir.", ikon: "fa-droplet" },
+        { ad: "Kriyojenik Dondurma", kat: "Bilim", bilgi: "Canlı dokuları dondurup gelecekte uyandırma çalışmasıdır.", ikon: "fa-snowflake" },
+        { ad: "Zaman Kristalleri", kat: "Bilim", bilgi: "Enerji harcamadan periyodik yapı değiştiren yeni bir maddenin halidir.", ikon: "fa-clock" },
+        { ad: "Antroposen Çağı", kat: "Bilim", bilgi: "İnsanoğlunun dünya ekosistemi üzerinde en baskın güç olduğu jeolojik devirdir.", ikon: "fa-earth-americas" },
+        { ad: "Laniakea Süperkümesi", kat: "Bilim", bilgi: "Samanyolu dahil 100.000 galaksiyi barındıran devasa uzay yapısıdır.", ikon: "fa-spaghetti-monster-flying" },
+        { ad: "Kozmik Sicim Teorisi", kat: "Bilim", bilgi: "Evrenin temelinin parçacıklar değil, titreşen ultra ince enerji sicimleri olduğunu savunan teoridir.", ikon: "fa-infinity" },
+        { ad: "Ekzoplanet Atmosfer Analizi", kat: "Bilim", bilgi: "Uzak gezegenlerin atmosferindeki gazları inceleyerek yaşam belirtisi (biyo-imza) arama çalışmasıdır.", ikon: "fa-mask-face" },
+        { ad: "Plazma Kalkanları", kat: "Bilim", bilgi: "Yüksek enerjili iyonize gaz kullanarak uzay araçlarını radyasyondan koruyan manyetik kalkan teknolojisidir.", ikon: "fa-shield-halved" },
+        { ad: "Sentetik Biyoloji", kat: "Bilim", bilgi: "Doğada var olmayan yeni biyolojik parçalar ve sistemler tasarlayıp inşa eden bilim dalıdır.", ikon: "fa-flask-vial" },
+        { ad: "Kuantum Üstünlüğü", kat: "Bilim", bilgi: "Kuantum bilgisayarların, dünyanın en güçlü süper bilgisayarını milyonlarca kez hızla geçmesi aşamasıdır.", ikon: "fa-trophy" },
+        { ad: "Nöro-Plastisite", kat: "Bilim", bilgi: "Beynin deneyimler sonucunda yeni sinirsel bağlantılar kurarak kendini yeniden organize etme yeteneğidir.", ikon: "fa-brain" },
+        { ad: "Atık Isı Geri Kazanımı", kat: "Bilim", bilgi: "Fabrika bacalarından çıkan ısıyı termodinamik yasalarıyla tekrar elektriğe dönüştürme bilimidir.", ikon: "fa-fire-burner" },
+        { ad: "Okyanus Akıntı Enerjisi", kat: "Bilim", bilgi: "Derin denizlerdeki sürekli akıntıları kullanarak kesintisiz yenilenebilir enerji üretme yöntemidir.", ikon: "fa-water" },
+        { ad: "Hücresel Yaşlanma Saati", kat: "Bilim", bilgi: "DNA üzerindeki değişimleri ölçerek bir kişinin biyolojik yaşını kesin olarak belirleyen testtir.", ikon: "fa-clock-rotate-left" },
+        { ad: "Karanlık Enerji Genişlemesi", kat: "Bilim", bilgi: "Evrenin genişlemesini hızlandıran ve evrenin %68'ini kaplayan gizemli itici güçtür.", ikon: "fa-expand" },
+        { ad: "Karbon Nanotüpler", kat: "Bilim", bilgi: "Çelikten 100 kat güçlü ve tüy kadar hafif olan, atomik dizilimli karbon silindirleridir.", ikon: "fa-circle-nodes" },
+        { ad: "Kozmik Toz Analizi", kat: "Bilim", bilgi: "Uzaydan dünyaya düşen mikro tanecikleri inceleyerek güneş sisteminin oluşumunu çözme çalışmasıdır.", ikon: "fa-broom" },
+        { ad: "Biyo-Lüminesans Tarım", kat: "Bilim", bilgi: "Bitkilerin genetiğini değiştirerek ihtiyaç duyduklarında ışık yaymalarını sağlayan bilimsel yöntemdir.", ikon: "fa-lightbulb" },
+        { ad: "Süper-Akışkanlık", kat: "Bilim", bilgi: "Maddenin mutlak sıfıra yakın sıcaklıkta sıfır sürtünme ile akması durumudur.", ikon: "fa-droplet-slash" },
+        { ad: "Yerçekimi Merceklenmesi", kat: "Bilim", bilgi: "Dev kütleli nesnelerin ışığı bükerek arkalarındaki uzak galaksileri dev bir büyüteç gibi göstermesidir.", ikon: "fa-magnifying-glass" },
+        { ad: "Mikrobiyal Yakıt Hücreleri", kat: "Bilim", bilgi: "Bakterilerin organik maddeleri parçalarken açığa çıkardığı elektronlardan elektrik üretme yöntemidir.", ikon: "fa-bacteria" },
+        { ad: "Nükleer Atık Dönüşümü", kat: "Bilim", bilgi: "Radyoaktif atıkları daha kısa ömürlü elementlere dönüştürerek zararsız hale getirme işlemidir.", ikon: "fa-biohazard" },
+        { ad: "Kuasarlar", kat: "Bilim", bilgi: "Merkezinde dev kara delik bulunan, evrenin en parlak ve en enerjik gök cisimleridir.", ikon: "fa-star-of-david" },
+        { ad: "Fermi Paradoksu", kat: "Bilim", bilgi: "Evrenin devasa büyüklüğüne rağmen neden hala dünya dışı bir uygarlıkla karşılaşmadığımız sorusudur.", ikon: "fa-question" },
+        { ad: "Buzul Altı Göller", kat: "Bilim", bilgi: "Antarktika'nın kilometrelerce altında milyonlarca yıldır izole kalmış, antik yaşam barındıran su kütleleridir.", ikon: "fa-icicles" },
+        { ad: "Manyetars", kat: "Bilim", bilgi: "Evrendeki en güçlü manyetik alana sahip, devasa patlamalar yapan nötron yıldızlarıdır.", ikon: "fa-magnet" },
+        { ad: "İyonosferik Değişimler", kat: "Bilim", bilgi: "Dünyanın üst atmosferindeki elektrik yüklü tabakanın güneş fırtınalarıyla olan etkileşimidir.", ikon: "fa-bolt-lightning" },
+        { ad: "Biyomimetik Tasarım", kat: "Bilim", bilgi: "Doğadaki çözümleri (örneğin kuş kanadı) mühendislik ve mimari projelere kopyalama bilimidir.", ikon: "fa-leaf" },
+        { ad: "Partikül Hızlandırıcılar", kat: "Bilim", bilgi: "Atom altı parçacıkları ışık hızına yakın çarpıştırarak maddenin gizemini çözen dev tesislerdir.", ikon: "fa-atom" },
+        { ad: "Kızılötesi Astronomi", kat: "Bilim", bilgi: "Uzaydaki toz bulutlarının arkasını görebilen, James Webb gibi teleskopların kullandığı bilim dalıdır.", ikon: "fa-eye-slash" },
+        { ad: "Hidrojen Ekonomisi Bilimi", kat: "Bilim", bilgi: "Suyu ayrıştırarak elde edilen hidrojenin temiz bir enerji taşıyıcısı olarak kullanımını inceleyen daldır.", ikon: "fa-h" },
+        { ad: "Topolojik İzolatörler", kat: "Bilim", bilgi: "İçi yalıtkan dışı ise mükemmel iletken olan, kuantum bilgisayarlar için kritik yeni malzeme sınıfıdır.", ikon: "fa-square" },
+        { ad: "Okyanus Termal Enerjisi", kat: "Bilim", bilgi: "Deniz yüzeyi ile derinlikleri arasındaki sıcaklık farkından elektrik üretme teknolojisidir.", ikon: "fa-temperature-half" },
+        { ad: "Kozmik Işın Arkeolojisi", kat: "Bilim", bilgi: "Piramitler gibi dev yapıların içini açmadan kozmik ışınlarla tarayıp gizli odaları bulma yöntemidir.", ikon: "fa-archway" },
+        { ad: "Gezegenler Arası Toz", kat: "Bilim", bilgi: "Gezegenler arasında dolaşan ve yaşamın temel yapı taşlarını taşıdığı düşünülen organik materyallerdir.", ikon: "fa-atom" },
+        
+    // SAĞLIK
+        { ad: "Akıllı İlaçlar", kat: "Sağlık", bilgi: "Sadece hastalıklı hücreye yapışan ve dokuya zarar vermeyen nanoyapılı ilaçlardır.", ikon: "fa-capsules" },
+        { ad: "Kişiselleştirilmiş Beslenme", kat: "Sağlık", bilgi: "Bireyin DNA'sına göre yapay zeka tarafından hazırlanan diyet programıdır.", ikon: "fa-utensils" },
+        { ad: "Nöro-Protezler", kat: "Sağlık", bilgi: "Doğrudan sinir sistemine bağlanan ve gerçek uzuv hissi veren protezlerdir.", ikon: "fa-hand-dots" },
+        { ad: "Biyo-Baskılı Deri", kat: "Sağlık", bilgi: "Yanık hastaları için laboratuvarda hastanın kendi hücrelerinden üretilen deridir.", ikon: "fa-hand-dots" },
+        { ad: "Kanser Aşıları", kat: "Sağlık", bilgi: "Bağışıklık sistemini kanserli hücreleri yok etmesi için eğiten tedavi yöntemidir.", ikon: "fa-shield-heart" },
+        { ad: "Sanal Otopsi", kat: "Sağlık", bilgi: "Vücuda dokunmadan 3D modellerle yapılan tıbbi ölüm incelemesidir.", ikon: "fa-file-medical" },
+        { ad: "Uyku Teknolojisi", kat: "Sağlık", bilgi: "Beyin dalgalarını analiz ederek uyku kalitesini artıran cihazlardır.", ikon: "fa-bed" },
+        { ad: "Robotik Cerrahi", kat: "Sağlık", bilgi: "Doktorların uzaktan robotik kollarla yaptığı hassas ameliyatlardır.", ikon: "fa-robot" },
+        { ad: "Yapay Kan", kat: "Sağlık", bilgi: "Bağışçıya ihtiyaç duymadan tüm gruplarla uyumlu sentetik kan hücreleridir.", ikon: "fa-droplet" },
+        { ad: "Göz Takibi", kat: "Sağlık", bilgi: "Göz hareketlerinden nörolojik hastalıkları erkenden teşhis eden sistemlerdir.", ikon: "fa-eye-low-vision" },
+        { ad: "Ses Analiziyle Teşhis", kat: "Sağlık", bilgi: "Ses değişimlerinden Parkinson veya depresyonu saptayan yapay zekadır.", ikon: "fa-microphone-lines" },
+        { ad: "Telomer Tedavisi", kat: "Sağlık", bilgi: "DNA uçlarını koruyarak yaşlanmayı yavaşlatmayı amaçlayan genetik yöntemdir.", ikon: "fa-dna" },
+        { ad: "Biyonik Pankreas", kat: "Sağlık", bilgi: "Kan şekerini ölçüp otomatik insülin salgılayan akıllı cihazdır.", ikon: "fa-hospital-user" },
+        { ad: "Faj Tedavisi", kat: "Sağlık", bilgi: "Antibiyotiklere dirençli bakterileri öldürmek için virüslerin kullanılmasıdır.", ikon: "fa-virus-slash" },
+        { ad: "Dijital İkiz Sağlık", kat: "Sağlık", bilgi: "Organların dijital kopyasında ilaç denemeleri yapma yöntemidir.", ikon: "fa-user-gear" },
+        { ad: "Nöro-Geri Bildirim Tedavisi", kat: "Sağlık", bilgi: "Hastanın beyin dalgalarını ekran üzerinden görüp onları kontrol etmeyi öğrendiği ilaçsız tedavi yöntemidir.", ikon: "fa-brain" },
+        { ad: "Biyo-Elektronik Tıp", kat: "Sağlık", bilgi: "Sinir sistemine yerleştirilen mikro cihazlarla kronik hastalıkları elektrik sinyalleriyle tedavi etmektir.", ikon: "fa-bolt" },
+        { ad: "Yapay Akciğerler", kat: "Sağlık", bilgi: "Vücut dışında kanı oksijenlendiren veya nakil için laboratuvarda büyütülen organ sistemleridir.", ikon: "fa-lungs" },
+        { ad: "Metabolomik Analiz", kat: "Sağlık", bilgi: "Vücuttaki tüm moleküler süreçleri tarayarak hastalıkları semptom çıkmadan yıllar önce saptayan yöntemdir.", ikon: "fa-microscope" },
+        { ad: "Dijital Terapi (DTx)", kat: "Sağlık", bilgi: "Klinik olarak onaylanmış, hastalıkları tedavi etmek için kullanılan özel yazılım ve mobil uygulamalardır.", ikon: "fa-mobile-screen-button" },
+        { ad: "Nanobot Cerrahi", kat: "Sağlık", bilgi: "Damar içinde dolaşarak tıkanıklıkları açan veya doku onaran mikroskobik robot operasyonlarıdır.", ikon: "fa-robot" },
+        { ad: "Giyilebilir Kan Analizi", kat: "Sağlık", bilgi: "İğne batırmadan, deri üzerindeki terden sürekli biyokimyasal analiz yapan akıllı bilekliklerdir.", ikon: "fa-clock" },
+        { ad: "Hücreler Arası Transfer", kat: "Sağlık", bilgi: "Sağlıklı hücrelerden alınan mitokondrilerin yaşlı hücrelere aktarılarak dokunun gençleştirilmesidir.", ikon: "fa-arrows-spin" },
+        { ad: "Gen Sürücüleri (Gene Drive)", kat: "Sağlık", bilgi: "Hastalık yayan türlerin (sivrisinek gibi) genetiğini değiştirerek popülasyonu kontrol etme teknolojisidir.", ikon: "fa-dna" },
+        { ad: "VR Ağrı Yönetimi", kat: "Sağlık", bilgi: "Kronik ağrısı olan hastalarda beyni meşgul ederek ağrı hissini %50 oranında azaltan sanal gerçeklik sistemidir.", ikon: "fa-vr-cardboard" },
+        { ad: "Biyo-Hibrid İmplantlar", kat: "Sağlık", bilgi: "Sentetik malzemelerle canlı hücrelerin bir arada kullanıldığı, vücutla tam uyumlu tıbbi parçalardır.", ikon: "fa-heart-pulse" },
+        { ad: "Akıllı Diş Telleri", kat: "Sağlık", bilgi: "Dişlerin hareketini sensörlerle takip eden ve tedavi sürecini yapay zeka ile optimize eden aparatlardır.", ikon: "fa-tooth" },
+        { ad: "Duygu Tanıyan Protezler", kat: "Sağlık", bilgi: "Kullanıcının stres veya heyecan seviyesine göre tutuş gücünü ayarlayan gelişmiş yapay uzuvlardır.", ikon: "fa-hand-back-fist" },
+        { ad: "Lazerle Yara Kapatma", kat: "Sağlık", bilgi: "Dikiş yerine dokuları moleküler düzeyde birbirine kaynatan, iz bırakmayan cerrahi lazer teknolojisidir.", ikon: "fa-wand-magic-sparkles" },
+        { ad: "Yapay Zeka Patoloji", kat: "Sağlık", bilgi: "Biyopsi örneklerini insan gözünün göremeyeceği detayda inceleyip kanser türünü belirleyen yazılımlardır.", ikon: "fa-vial-virus" },
+        { ad: "Mikrobiyom Nakli", kat: "Sağlık", bilgi: "Sağlıklı bir donörden alınan yararlı bakterilerin, bağışıklık sistemini düzeltmek için hastaya aktarılmasıdır.", ikon: "fa-bacteria" },
+        { ad: "Hücresel Ses Analizi", kat: "Sağlık", bilgi: "Hücrelerin çıkardığı titreşimleri (sesleri) dinleyerek kanserli olup olmadıklarını anlayan teknolojidir.", ikon: "fa-volume-high" },
+        { ad: "Biyonik Böbrek", kat: "Sağlık", bilgi: "Diyaliz ihtiyacını ortadan kaldıran, vücut içine yerleştirilebilen yapay filtreleme sistemidir.", ikon: "fa-hospital" },
+        { ad: "Akıllı Gözlük Yardımı", kat: "Sağlık", bilgi: "Az görenler için çevredeki nesneleri betimleyen veya metinleri sese dönüştüren yapay zekalı gözlüklerdir.", ikon: "fa-glasses" },
+        { ad: "Hedefli Isı Tedavisi", kat: "Sağlık", bilgi: "Manyetik nano parçacıklarla sadece tümör bölgesini ısıtarak kanser hücrelerini öldürme yöntemidir.", ikon: "fa-fire-flame-curved" },
+        { ad: "Nöro-Etik", kat: "Sağlık", bilgi: "Beyne takılan çiplerin ve zihin kontrol teknolojilerinin ahlaki ve hukuki sınırlarını inceleyen alandır.", ikon: "fa-gavel" },
+        { ad: "Sirkadiyen Aydınlatma", kat: "Sağlık", bilgi: "Hastanelerde hastaların iyileşme hızını artırmak için gün ışığını taklit eden akıllı ışık sistemidir.", ikon: "fa-lightbulb" },
+        { ad: "3D Biyo-Sensörler", kat: "Sağlık", bilgi: "Vücut içindeki ilaç seviyesini veya iltihabı anlık takip eden üç boyutlu baskı sensörlerdir.", ikon: "fa-microchip" },
+        { ad: "Yapay Bağışıklık", kat: "Sağlık", bilgi: "Sentetik antikorlar üreterek vücudu bilinmeyen virüslere karşı önceden korumalı hale getirme çalışmasıdır.", ikon: "fa-shield-virus" },
+        { ad: "Biyo-Veri Bankaları", kat: "Sağlık", bilgi: "Milyonlarca insanın genetik bilgisini anonim olarak saklayıp nadir hastalıklara çözüm arayan dev veri merkezleridir.", ikon: "fa-server" },
+        { ad: "Kök Hücreli Diş Onarımı", kat: "Sağlık", bilgi: "Dolgu yapmak yerine dişin kendi kendini onarmasını tetikleyen biyolojik tedavi yöntemidir.", ikon: "fa-tooth" },
+        { ad: "Robotik Eczaneler", kat: "Sağlık", bilgi: "Hastanelerde ilaç dozlarını sıfır hata ile hazırlayan ve dağıtan otonom robot sistemleridir.", ikon: "fa-prescription-bottle" },
+        { ad: "Deri Altı Mikro-Çipler", kat: "Sağlık", bilgi: "Kişinin kan grubunu, alerjilerini ve acil durum bilgilerini taşıyan pirinç tanesi kadar pasif çiplerdir.", ikon: "fa-microchip" },
+        { ad: "Psikolojik VR Dünyaları", kat: "Sağlık", bilgi: "Fobileri ve travmaları tedavi etmek için özel olarak tasarlanmış güvenli sanal simülasyonlardır.", ikon: "fa-headset" },
+        { ad: "Biyo-Akustik Algılama", kat: "Sağlık", bilgi: "Kalp ve akciğer seslerini sürekli dinleyip olası krizleri günlerce önceden haber veren giyilebilir cihazlardır.", ikon: "fa-heart-circle-check" },
+        
+        // EKONOMİ
+        { ad: "Algoritmik Ticaret", kat: "Ekonomi", bilgi: "Piyasalarda saniyelik hızla kararlar vererek işlem yapan robot yazılımlardır.", ikon: "fa-chart-pie" },
+        { ad: "Gümüş Ekonomi", kat: "Ekonomi", bilgi: "Yaşlanan dünya nüfusunun ihtiyaçlarına yönelik devasa pazardır.", ikon: "fa-person-cane" },
+        { ad: "Mavi Ekonomi", kat: "Ekonomi", bilgi: "Okyanus kaynaklarının sürdürülebilir şekilde ekonomiye kazandırılmasıdır.", ikon: "fa-anchor" },
+        { ad: "Mikro Ödemeler", kat: "Ekonomi", bilgi: "İnternetteki içerikler için kuruşluk ödemeler yapılmasını sağlayan sistemdir.", ikon: "fa-mobile-pay" },
+        { ad: "Yaratıcı Ekonomisi", kat: "Ekonomi", bilgi: "İçerik üreticilerinin doğrudan takipçilerinden kazanç sağladığı modeldir.", ikon: "fa-palette" },
+        { ad: "Görünmez Bankacılık", kat: "Ekonomi", bilgi: "Finansal işlemlerin uygulamalara gömüldüğü ve hissedilmediği süreçtir.", ikon: "fa-ghost" },
+        { ad: "Otomasyon Vergisi", kat: "Ekonomi", bilgi: "İnsan yerine robot kullanan şirketlerden alınan öneri vergi türüdür.", ikon: "fa-gears" },
+        { ad: "Karbon Vergisi", kat: "Ekonomi", bilgi: "Atmosfere salınan her ton karbon için ödenen çevresel yaptırım ücretidir.", ikon: "fa-industry" },
+        { ad: "Merkeziyetsiz Organizasyon (DAO)", kat: "Ekonomi", bilgi: "Yöneticisiz, akıllı sözleşmelerle yönetilen topluluk yapısıdır.", ikon: "fa-users-gear" },
+        { ad: "Programlanabilir Para", kat: "Ekonomi", bilgi: "Sadece belirli şartlar altında harcanabilen dijital paradır.", ikon: "fa-code" },
+        { ad: "Uzay Ekonomisi", kat: "Ekonomi", bilgi: "Uzay turizmi ve dünya dışı kaynaklarla oluşan yeni pazardır.", ikon: "fa-rocket" },
+        { ad: "Döngüsel Tasarım", kat: "Ekonomi", bilgi: "Ürünlerin hiç atık çıkarmayacak şekilde tasarlandığı üretim anlayışıdır.", ikon: "fa-arrows-spin" },
+        { ad: "CBDC (Dijital Devlet Parası)", kat: "Ekonomi", bilgi: "Merkez bankaları tarafından ihraç edilen, yasal statüsü olan ve güvenli dijital defter teknolojisiyle çalışan ulusal para birimleridir.", ikon: "fa-building-columns" },
+        { ad: "Rejeneratif Finans (ReFi)", kat: "Ekonomi", bilgi: "Finansal sistemlerin sadece kâr değil, doğal ekosistemleri onarmayı ve iyileştirmeyi amaçladığı ekonomik modeldir.", ikon: "fa-seedling" },
+        { ad: "Tokenizasyon", kat: "Ekonomi", bilgi: "Gayrimenkul veya sanat eseri gibi fiziksel varlıkların blockchain üzerinde dijital hisselere bölünerek satılmasıdır.", ikon: "fa-coins" },
+        { ad: "Algoritmik Merkez Bankacılığı", kat: "Ekonomi", bilgi: "Para politikası kararlarının yapay zeka tarafından anlık piyasa verilerine göre otomatik olarak optimize edilmesidir.", ikon: "fa-gears" },
+        { ad: "ESG Skorlama 2.0", kat: "Ekonomi", bilgi: "Şirketlerin çevresel ve sosyal etkilerinin IoT sensörler ve uydularla gerçek zamanlı ölçüldüğü şeffaf sistemdir.", ikon: "fa-chart-simple" },
+        { ad: "Kuantum Dirençli Ekonomi", kat: "Ekonomi", bilgi: "Kuantum bilgisayarların şifre kırma gücüne karşı tüm finansal sistemin yeni nesil şifrelemeye geçiş sürecidir.", ikon: "fa-shield-halved" },
+        { ad: "Hizmet Olarak Her Şey (XaaS)", kat: "Ekonomi", bilgi: "Mülkiyet yerine, barınmadan teknolojiye her şeyin kullanım bazlı abonelik modelleriyle sunulduğu ekonomidir.", ikon: "fa-rotate" },
+        { ad: "Mikro-Şebeke Ticareti", kat: "Ekonomi", bilgi: "Kendi enerjisini üreten binaların, fazla elektriği komşularına blockchain üzerinden anlık olarak satmasıdır.", ikon: "fa-bolt" },
+        { ad: "Bireysel Veri Monetizasyonu", kat: "Ekonomi", bilgi: "Kişilerin kendi dijital verilerini anonimleştirerek veri pazarlarında şirketlere doğrudan satıp gelir elde etmesidir.", ikon: "fa-user-lock" },
+        { ad: "Otonom Tedarik Zinciri Finansı", kat: "Ekonomi", bilgi: "Ürün onaylandığı anda akıllı sözleşmelerin ödemeyi satıcıya insansız olarak saniyeler içinde aktarmasıdır.", ikon: "fa-truck-ramp-box" },
+        { ad: "Yeşil Enflasyon (Greenflation)", kat: "Ekonomi", bilgi: "Yeşil enerjiye geçiş sürecinde artan ham madde talebinin fiyatları geçici olarak yükseltmesi durumudur.", ikon: "fa-arrow-up-right-dots" },
+        { ad: "Yapay Zeka Vergisi", kat: "Ekonomi", bilgi: "İnsan gücü yerine AI kullanan şirketlerden, sosyal güvenlik sistemini desteklemek için alınan yeni nesil vergidir.", ikon: "fa-robot" },
+        { ad: "Fraksiyonel Mülkiyet", kat: "Ekonomi", bilgi: "Bir uçağın, geminin veya lüks varlığın yüzlerce kişi tarafından ortaklaşa sahiplenilmesini sağlayan modeldir.", ikon: "fa-pie-chart" },
+        { ad: "Uzay Madenciliği Hukuku", kat: "Ekonomi", bilgi: "Asteroitlerden çıkarılan değerli madenlerin mülkiyetini ve ticaretini düzenleyen uluslararası ekonomik kurallardır.", ikon: "fa-rocket" },
+        { ad: "Metaverse İş Gücü", kat: "Ekonomi", bilgi: "Sanal evrenlerde tasarım, rehberlik veya güvenlik gibi hizmetler vererek gerçek para kazanılan istihdam alanıdır.", ikon: "fa-vr-cardboard" },
+        { ad: "Davranışsal Nudge Ekonomisi", kat: "Ekonomi", bilgi: "Tüketicileri zorlamadan, küçük tasarım değişiklikleriyle (dürtme) daha rasyonel harcamaya yönlendirme bilimidir.", ikon: "fa-fingerprint" },
+        { ad: "Negatif Faiz Politikası", kat: "Ekonomi", bilgi: "Bankaların parayı tutmak yerine piyasaya sürmeleri için uygulanan, mevduattan ücret alınan ekonomik araçtır.", ikon: "fa-minus" },
+        { ad: "Giga-Fabrika Ekonomisi", kat: "Ekonomi", bilgi: "Devasa ölçekli üretim tesislerinin yerel ekonomileri ve küresel tedarik zincirlerini tek başına domine etmesi durumudur.", ikon: "fa-industry" },
+        { ad: "Biyometrik Kimlikli Ödeme", kat: "Ekonomi", bilgi: "Şifre veya kart yerine kişinin nabız ritmi veya damar yapısıyla doğrulanan finansal işlem türüdür.", ikon: "fa-heart-circle-check" },
+        { ad: "Akıllı Sigorta Poliçeleri", kat: "Ekonomi", bilgi: "Kaza veya hasar durumunda IoT verileriyle hasarı anında tespit edip tazminatı saniyeler içinde ödeyen sistemdir.", ikon: "fa-file-shield" },
+        { ad: "Dijital Göçmen Vizeleri", kat: "Ekonomi", bilgi: "Uzaktan çalışanların farklı ülkelerde yaşayarak o ülkeye vergi ve döviz kazandırdığı yeni göç modeli üretimidir.", ikon: "fa-passport" },
+        { ad: "Sıfır Bilgi Kanıtı (ZKP)", kat: "Ekonomi", bilgi: "Finansal veriyi içeriğini göstermeden (şifreleri paylaşmadan) doğruluğunu kanıtlayarak yapılan güvenli işlemdir.", ikon: "fa-user-secret" },
+        { ad: "Sirkadiyen Ekonomi", kat: "Ekonomi", bilgi: "Çalışma saatlerinin ve üretim döngülerinin insan biyolojik saatine göre düzenlenerek verimliliğin artırılmasıdır.", ikon: "fa-sun" },
+        { ad: "Demokratik Finans", kat: "Ekonomi", bilgi: "Büyük yatırım bankalarının eriştiği araçlara, küçük yatırımcıların mobil uygulamalarla eşit şartlarda ulaşmasıdır.", ikon: "fa-users" },
+        { ad: "Karbon Kredisi Borsası", kat: "Ekonomi", bilgi: "Hava kirliliğini azaltan şirketlerin kazandığı hakları, kirleten şirketlere sattığı küresel ticaret pazarıdır.", ikon: "fa-leaf" },
+        { ad: "Görünmez Ticaret", kat: "Ekonomi", bilgi: "IoT cihazlarının (buzdolabı gibi) ihtiyaçları kendi kendine fark edip sipariş ve ödeme yaptığı ekonomik süreçtir.", ikon: "fa-cart-shopping" },
+        { ad: "Dinamik Fiyatlama Algoritmaları", kat: "Ekonomi", bilgi: "Ürün fiyatlarının talep, hava durumu ve rakip verilere göre saniyeler içinde otomatik değişmesidir.", ikon: "fa-tags" },
+        { ad: "Yetenek Tokenizasyonu", kat: "Ekonomi", bilgi: "Gelecek vaat eden kişilerin kariyerlerine yatırım yapıp, ilerideki kazançlarından pay alma sistemidir.", ikon: "fa-star" },
+        { ad: "Merkeziyetsiz Borsa (DEX)", kat: "Ekonomi", bilgi: "Hiçbir aracı kurum olmadan, yazılımlar üzerinden doğrudan kullanıcıdan kullanıcıya yapılan varlık takasıdır.", ikon: "fa-arrow-right-arrow-left" },
+        { ad: "Gig Ekonomisi Yasaları", kat: "Ekonomi", bilgi: "Freelance ve uygulama üzerinden çalışanların sosyal haklarını koruyan yeni nesil iş hukuku düzenlemeleridir.", ikon: "fa-gavel" },
+        { ad: "Dairesel Tedarik Zinciri", kat: "Ekonomi", bilgi: "Ham maddenin üretimden tüketime ve tekrar geri dönüşüme girdiği, atığın ekonomik değer olduğu yapıdır.", ikon: "fa-arrows-spin" },
+        { ad: "Hızlı Ticaret (Quick Commerce)", kat: "Ekonomi", bilgi: "Süpermarket ürünlerinin 'karanlık mağazalar' aracılığıyla 10 dakika altına inen teslimat modelidir.", ikon: "fa-bolt" },
+        { ad: "Dijital İkiz Şehir Ekonomisi", kat: "Ekonomi", bilgi: "Şehir planlamasının dijital kopya üzerinde test edilerek kaynakların milyarlarca dolar tasarrufla yönetilmesidir.", ikon: "fa-city" },
+        { ad: "Kitle Fonlaması 2.0", kat: "Ekonomi", bilgi: "Girişimlerin blockchain üzerinden dünya çapındaki binlerce küçük yatırımcıdan sermaye toplama yöntemidir.", ikon: "fa-hands-holding-circle" },
+        { ad: "Mavi Tahviller", kat: "Ekonomi", bilgi: "Okyanus temizliği ve sürdürülebilir balıkçılık projelerini finanse etmek için çıkarılan borçlanma araçlarıdır.", ikon: "fa-anchor" },
+        { ad: "Duygusal Ekonomi", kat: "Ekonomi", bilgi: "Yapay zekanın müşterinin ses tonundan memnuniyetini anlayıp anlık indirim veya kampanya sunmasıdır.", ikon: "fa-face-smile" },
+        { ad: "Programlanabilir Sözleşmeler", kat: "Ekonomi", bilgi: "Kendi kendini yürüten, şartlar oluştuğunda kimseye sormadan ödeme yapan dijital anlaşmalardır.", ikon: "fa-file-code" },
+        { ad: "Gümüş Teknoloji Pazarı", kat: "Ekonomi", bilgi: "Yaşlıların hayatını kolaylaştıran sağlık robotları ve akıllı ev sistemlerinden oluşan devasa ekonomik alandır.", ikon: "fa-person-cane" },
+        { ad: "Yapay Zeka Telif Hakları", kat: "Ekonomi", bilgi: "AI tarafından üretilen müzik, resim ve yazıların kazancının kime ait olacağını düzenleyen sistemdir.", ikon: "fa-copyright" },
+        { ad: "Mikro-Girişimcilik Kredileri", kat: "Ekonomi", bilgi: "Geleneksel bankaların reddettiği küçük üreticilere yapay zeka skorlamasıyla verilen hızlı sermaye desteğidir.", ikon: "fa-sack-dollar" },
+        { ad: "Karanlık Mağazalar (Dark Stores)", kat: "Ekonomi", bilgi: "Müşteriye kapalı, sadece online siparişleri hazırlamak için kurulan yüksek verimli lojistik merkezleridir.", ikon: "fa-store-slash" },
+        { ad: "Düşük Kodlu (Low-Code) Ekonomi", kat: "Ekonomi", bilgi: "Yazılım bilmeyenlerin sürükle-bırak yöntemle kendi dijital işlerini kurarak oluşturduğu katma değerdir.", ikon: "fa-code-branch" },
+        { ad: "Enflasyon Korunmalı Varlıklar", kat: "Ekonomi", bilgi: "Paranın değer kaybına karşı otomatik olarak değerini güncelleyen yeni nesil yatırım araçlarıdır.", ikon: "fa-shield-heart" },
+        { ad: "Robotik Süreç Otomasyonu (RPA)", kat: "Ekonomi", bilgi: "Ofislerdeki sıkıcı ve tekrarlayan işleri yazılım robotlarına devrederek maliyetlerin düşürülmesidir.", ikon: "fa-robot" },
+        { ad: "Sınır Ötesi Gerçek Zamanlı Ödeme", kat: "Ekonomi", bilgi: "Ülkeler arası para transferlerinin günlerce beklemek yerine saniyeler içinde tamamlandığı altyapıdır.", ikon: "fa-money-bill-transfer" },
+        { ad: "Abonelik Yorgunluğu Yönetimi", kat: "Ekonomi", bilgi: "Tüketicilerin onlarca aboneliğini tek merkezden yönetip optimize eden yeni ekonomi servisidir.", ikon: "fa-list-check" },
+        { ad: "Yeşil Tahvil Endeksleri", kat: "Ekonomi", bilgi: "Çevre dostu projelerin finansal performansını ölçen ve yatırımcıyı yönlendiren borsa listeleridir.", ikon: "fa-leaf" },
+        { ad: "Yapay Zeka Risk Sigortası", kat: "Ekonomi", bilgi: "AI sistemlerinin hatalı karar vermesi sonucu oluşabilecek zararları kapsayan yeni bir sigorta türüdür.", ikon: "fa-user-shield" },
+        { ad: "Dijital Emtia Ticareti", kat: "Ekonomi", bilgi: "Bant genişliği, işlemci gücü veya depolama alanı gibi dijital kaynakların borsada satılmasıdır.", ikon: "fa-server" },
+        { ad: "Deneyim Odaklı Perakende", kat: "Ekonomi", bilgi: "Mağazaların sadece ürün satmak değil, eğlence ve etkinlik sunarak ayakta kaldığı modeldir.", ikon: "fa-camera" },
+        { ad: "Merkeziyetsiz Kimlik (DID)", kat: "Ekonomi", bilgi: "Finansal işlemler için kişisel bilgileri kurumlara vermeden, sadece kimliği doğrulayan dijital cüzdandır.", ikon: "fa-id-card" },
+        { ad: "Otonom Araç Paylaşım Ekonomisi", kat: "Ekonomi", bilgi: "Araç sahipliğinin bitip, herkesin ihtiyacı olduğunda kapısına gelen sürücüsüz araçları kullandığı modeldir.", ikon: "fa-car" },
+        { ad: "Biyo-Ekonomi", kat: "Ekonomi", bilgi: "Fosil yakıtlar yerine bitkisel ve hayvansal kaynaklardan plastik, yakıt ve ilaç üretilen sürdürülebilir sistemdir.", ikon: "fa-plant-wilt" },
+        { ad: "Kuantum Algoritmik Yatırım", kat: "Ekonomi", bilgi: "Borsa verilerini kuantum fiziğiyle analiz ederek imkansız görülen piyasa hareketlerini öngörme çabasıdır.", ikon: "fa-chart-line" },
+        { ad: "Mikro-Sigorta", kat: "Ekonomi", bilgi: "Sadece bir uçuş veya bir günlük etkinlik gibi çok kısa süreli durumlar için alınan çok ucuz poliçelerdir.", ikon: "fa-umbrella" },
+        { ad: "Dijital Atık Ekonomisi", kat: "Ekonomi", bilgi: "Eski donanımların içindeki altın ve nadir elementlerin geri kazanılmasıyla oluşan milyar dolarlık pazardır.", ikon: "fa-recycle" },
+        { ad: "İnsan Sermayesi Analitiği", kat: "Ekonomi", bilgi: "Çalışanların verimliliğini ve potansiyelini veri bilimiyle ölçerek doğru işe doğru kişiyi atama sistemidir.", ikon: "fa-users-viewfinder" },
+        { ad: "Akıllı Şehir Veri Ticareti", kat: "Ekonomi", bilgi: "Şehirlerin trafik ve yoğunluk verilerini anonimleştirerek şirketlere planlama için satıp gelir elde etmesidir.", ikon: "fa-city" },
+        { ad: "NFT Biletleme", kat: "Ekonomi", bilgi: "Etkinlik biletlerinin blockchain üzerinde taklit edilemez hale getirilmesi ve karaborsanın önlenmesidir.", ikon: "fa-ticket" },
+        { ad: "Topluluk Odaklı Yatırım", kat: "Ekonomi", bilgi: "Küçük toplulukların kendi yerel ekonomilerini kalkındırmak için ortak fon oluşturduğu yapıdır.", ikon: "fa-people-group" },
+        { ad: "Yapay Zeka Müşteri Temsilcileri", kat: "Ekonomi", bilgi: "İnsan duygularını anlayabilen ve karmaşık sorunları sesli olarak çözen 7/24 aktif dijital çalışanlardır.", ikon: "fa-headset" },
+        { ad: "E-Spor Ekonomisi", kat: "Ekonomi", bilgi: "Dijital oyun turnuvalarının reklam ve sponsorluklarla geleneksel spor dallarını geçtiği dev sektördür.", ikon: "fa-gamepad" },
+        { ad: "Sürdürülebilir Moda Ekonomisi", kat: "Ekonomi", bilgi: "Hızlı moda yerine, geri dönüştürülebilir ve dayanıklı kıyafetlerin kiralandığı veya takas edildiği modeldir.", ikon: "fa-shirt" },
+        { ad: "Kripto Vergilendirme Standartları", kat: "Ekonomi", bilgi: "Dijital varlık kazançlarının tüm dünyada adil ve şeffaf şekilde vergilendirilmesini sağlayan kurallardır.", ikon: "fa-percent" },
+        { ad: "Sanal Emlak Geliştirme", kat: "Ekonomi", bilgi: "Metaverse platformlarında dijital mağazalar ve etkinlik alanları inşa ederek kiraya verme işidir.", ikon: "fa-building-wheat" },
+        { ad: "Büyük Veri Kredi Skorlaması", kat: "Ekonomi", bilgi: "Kredi notu yerine, kişinin sosyal medya ve online harcama alışkanlıklarıyla güvenilirliğinin ölçülmesidir.", ikon: "fa-magnifying-glass-dollar" },
+        { ad: "Robotik Tarım Ekonomisi", kat: "Ekonomi", bilgi: "Tarım arazilerinin otonom traktörler ve drone'larla yönetilerek gıda maliyetlerinin düşürülmesidir.", ikon: "fa-tractor" },
+        { ad: "Hibrit Çalışma Verimlilik Modelleri", kat: "Ekonomi", bilgi: "Ofis ve ev dengesinin şirket maliyetlerine ve çalışan performansına etkisini inceleyen sistemdir.", ikon: "fa-laptop-house" },
+        { ad: "Enerji Verimli Blockchain", kat: "Ekonomi", bilgi: "Çok az elektrik harcayarak çalışan, çevreci Proof of Stake (PoS) tabanlı dijital finans ağlarıdır.", ikon: "fa-leaf" },
+        { ad: "Merkeziyetsiz Sağlık Verisi", kat: "Ekonomi", bilgi: "Hastaların kendi tıbbi verilerine sahip olduğu ve bunları araştırmalar için satabildiği ekonomik modeldir.", ikon: "fa-heart-pulse" },
+        { ad: "Akıllı Şehir Lojistiği", kat: "Ekonomi", bilgi: "Teslimat robotlarının ve drone'ların trafik yoğunluğunu azaltarak ürün dağıttığı altyapıdır.", ikon: "fa-truck-fast" },
+        { ad: "Dijital Altın (Stablecoin)", kat: "Ekonomi", bilgi: "Fiyatı dolar veya altın gibi gerçek varlıklara sabitlenmiş, blockchain hızıyla transfer edilen paralardır.", ikon: "fa-dollar-sign" },
+        { ad: "Giyilebilir Cihaz Reklamcılığı", kat: "Ekonomi", bilgi: "Akıllı saatler üzerinden kişiye o anki nabız ve moduna göre reklam gösterilmesi teknolojisidir.", ikon: "fa-clock" },
+        { ad: "Biyo-Plastik Pazarı", kat: "Ekonomi", bilgi: "Petrol yerine mısır veya nişasta gibi bitkisel kaynaklardan üretilen ve doğada çözünen ambalaj sektördür.", ikon: "fa-box-open" },
+        { ad: "Yapay Zeka Destekli Muhasebe", kat: "Ekonomi", bilgi: "Faturaların otomatik işlendiği, vergi hesaplamalarının hatasız ve anlık yapıldığı dijital sistemdir.", ikon: "fa-calculator" },
+        { ad: "Sanal Gerçeklik Turizmi", kat: "Ekonomi", bilgi: "Fiziksel gidişin zor olduğu yerlerin VR ile gezildiği ve bunun için dijital bilet satılan ekonomi dalıdır.", ikon: "fa-plane-departure" },
+        { ad: "Karanlık Fabrikalar (Lights-out Manufacturing)", kat: "Ekonomi", bilgi: "Işığa ve ısınmaya ihtiyaç duymayan, tamamen robotların çalıştığı insanız üretim tesisleridir.", ikon: "fa-industry" },
+        { ad: "Ağ Ekonomisi (Network Effects)", kat: "Ekonomi", bilgi: "Bir ürünün kullanıcı sayısı arttıkça, her bir kullanıcı için değerinin katlanarak artması durumudur.", ikon: "fa-network-wired" },
+        { ad: "Bireysel Karbon Ayak İzi Ticareti", kat: "Ekonomi", bilgi: "Kişilerin az karbon harcayarak kazandığı puanları, fazla harcayanlara satabildiği uygulama ekonomisidir.", ikon: "fa-shoe-prints" },
+        { ad: "Robotik Restoranlar", kat: "Ekonomi", bilgi: "Yemeklerin robot şefler tarafından yapıldığı, maliyetin ve hijyenin optimize edildiği yeni nesil mutfaklardır.", ikon: "fa-utensils" },
+        { ad: "Veri Gizliliği Sigortası", kat: "Ekonomi", bilgi: "Şirketlerin veri sızıntısı durumunda yaşayacağı itibar ve maddi kaybı karşılayan finansal korumadır.", ikon: "fa-user-lock" },
+        { ad: "Otonom Yatırım Portföyleri", kat: "Ekonomi", bilgi: "Kişinin risk iştahına göre parasını farklı varlıklara otomatik dağıtan ve sürekli güncelleyen AI danışmanlardır.", ikon: "fa-briefcase" },
+        { ad: "Akıllı Ambalaj Ekonomisi", kat: "Ekonomi", bilgi: "Ürünün bozulup bozulmadığını renk değiştirerek haber veren, atığı azaltan teknolojik paketleme dalıdır.", ikon: "fa-box" },
+        { ad: "Blockchain Tabanlı Oylama", kat: "Ekonomi", bilgi: "Şirket içi kararların veya seçimlerin hile yapılamaz şekilde dijital ortamda oylanması sistemidir.", ikon: "fa-check-to-slot" },
+        { ad: "Uzaktan Eğitim Pazaryerleri", kat: "Ekonomi", bilgi: "Dünyanın en iyi hocalarından alınan derslerin tokenlarla belgelendiği ve işe alımda kullanıldığı sistemdir.", ikon: "fa-graduation-cap" },
+        { ad: "Sentetik Veri Pazarı", kat: "Ekonomi", bilgi: "Yapay zekayı eğitmek için gerçek kişilerin verisi yerine kullanılan yapay ama gerçekçi veri setleri ticaretidir.", ikon: "fa-database" },
+        { ad: "Dijital Sanat Restorasyonu", kat: "Ekonomi", bilgi: "Eski ve bozulmuş dijital dosyaların veya oyunların yapay zeka ile yenilenerek tekrar satışa sunulmasıdır.", ikon: "fa-palette" },
+        { ad: "Yeşil Şehir Tahvilleri", kat: "Ekonomi", bilgi: "Belediyelerin sadece çevre ve park projeleri için vatandaşlardan topladığı borçlanma sermayesidir.", ikon: "fa-tree" },
+        { ad: "Otonom Hukuk Ofisleri", kat: "Ekonomi", bilgi: "Basit dava dilekçelerini ve sözleşmeleri saniyeler içinde hazırlayan yapay zeka hukuk servisleridir.", ikon: "fa-gavel" },
+        { ad: "Yapay Zeka Kaynak Planlama", kat: "Ekonomi", bilgi: "Şirketlerin stok ve personel ihtiyacını aylar öncesinden hatasız öngören yönetim yazılımlarıdır.", ikon: "fa-diagram-successor" },
+        { ad: "Hücresel Et Ekonomisi", kat: "Ekonomi", bilgi: "Geleneksel hayvancılığa göre %90 daha az su ve toprak harcayan laboratuvar eti endüstrisidir.", ikon: "fa-drumstick-bite" },
+        { ad: "Dinamik Vergilendirme", kat: "Ekonomi", bilgi: "Gelir ve harcamaların anlık takibiyle, yıl sonunu beklemeden otomatik ve adil yapılan vergi tahsilatıdır.", ikon: "fa-file-invoice-dollar" },
+        { ad: "Giyilebilir Ödeme Çipleri", kat: "Ekonomi", bilgi: "Yüzük, saat veya bileklik içine yerleştirilen, temassız ödemeyi her an mümkün kılan mikro donanımlardır.", ikon: "fa-ring" },
+        { ad: "Sanal Deneme Odaları", kat: "Ekonomi", bilgi: "Kıyafetlerin satın alınmadan önce AR ile vücut üzerinde nasıl durduğunun görüldüğü e-ticaret modelidir.", ikon: "fa-shirt" },
+        { ad: "Mikro-Şebeke Operatörlüğü", kat: "Ekonomi", bilgi: "Küçük mahallelerin kendi elektriğini yönetip sattığı yerel enerji yöneticiliği mesleği ve işidir.", ikon: "fa-tower-observation" },
+        { ad: "Akıllı Tarım Sigortası", kat: "Ekonomi", bilgi: "Hava durumu verileri kuraklık sinyali verdiği anda, hasat bitmeden çiftçiye ödeme yapan sigorta türüdür.", ikon: "fa-cloud-sun-rain" },
+        { ad: "Yapay Zeka Moderasyon", kat: "Ekonomi", bilgi: "İnternet platformlarındaki zararlı içerikleri saniyeler içinde tespit edip kaldıran dev güvenlik pazarıdır.", ikon: "fa-shield-halved" },
+        { ad: "Geri Dönüşüm Otomatları", kat: "Ekonomi", bilgi: "Atık atan vatandaşlara anında dijital para veya market puanı veren akıllı toplama makineleridir.", ikon: "fa-money-bill" },
+        { ad: "Kuantum Finansal Modelleme", kat: "Ekonomi", bilgi: "Küresel ekonomik kriz olasılıklarını binlerce farklı senaryoda aynı anda test eden kuantum yazılımlardır.", ikon: "fa-code" },
+        { ad: "Döngüsel Ekonomi Danışmanlığı", kat: "Ekonomi", bilgi: "Şirketlerin atıklarını nasıl ham maddeye dönüştüreceğini planlayan yeni nesil strateji uzmanlığıdır.", ikon: "fa-arrows-to-dot" },
+
+];
+
+    // 2. SIRALAMA (Veri tanımlandıktan sonra yapılmalı)
+    bilgiBankasi.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+
+    let aktifKategori = "Hepsi";
+
+    // 3. KARTLARI EKRANA ÇİZME
+    function baslat() {
+        const container = document.getElementById("mainContainer");
+        container.innerHTML = "";
+        
+        bilgiBankasi.forEach(item => {
+            const kartHTML = `
+                <div class="card" data-kat="${item.kat}" onclick="this.classList.toggle('active')">
+                    <div class="card-head">
+                        <i class="fas ${item.ikon} icon"></i>
+                        <span>${item.ad}</span>
+                        <div class="card-tag">${item.kat}</div>
+                    </div>
+                    <div class="content">${item.bilgi}</div>
+                </div>`;
+            container.innerHTML += kartHTML;
+        });
+    }
+
+    // 4. KATEGORİ FİLTRELEME
+    function kategoriFiltre(kat, btn) {
+        aktifKategori = kat;
+        
+        // Buton aktiflik durumunu güncelle
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        filtrele(); // Genel filtreyi tetikle
+    }
+
+    // 5. ARAMA VE FİLTRELEME MANTIĞI
+    function filtrele() {
+        let input = document.getElementById("searchInput").value.toLocaleLowerCase('tr-TR').trim();
+        let cards = document.getElementsByClassName("card");
+
+        for (let i = 0; i < cards.length; i++) {
+            let title = cards[i].querySelector("span").innerText.toLocaleLowerCase('tr-TR');
+            let category = cards[i].getAttribute("data-kat");
+
+            let aramaUygun = title.includes(input);
+            let kategoriUygun = (aktifKategori === "Hepsi" || category === aktifKategori);
+
+            if (aramaUygun && kategoriUygun) {
+                cards[i].style.display = "block";
+            } else {
+                cards[i].style.display = "none";
+            }
+        }
+    }
+
+    // Sayfa yüklenince başlat
+    window.onload = baslat;
+</script>
+<style>
+    .site-footer {
+        background: #fdfdfd;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 1px solid #eaeaea;
+        margin-top: 60px;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .footer-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .footer-copyright {
+        font-weight: 600;
+        color: #2d3436;
+        margin-bottom: 10px;
+        font-size: 1rem;
+    }
+
+    .legal-disclaimer-box {
+        max-width: 750px;
+        margin: 20px auto;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        background-color: #fff9db; /* Hafif koruyucu sarı tonu */
+        color: #705e00;
+        padding: 15px 25px;
+        border-radius: 8px;
+        border-left: 4px solid #f1c40f;
+        text-align: justify;
+    }
+
+    .footer-credits {
+        font-size: 0.78rem;
+        color: #b2bec3;
+        margin-top: 20px;
+    }
+
+    .footer-credits a {
+        color: #0984e3;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .footer-credits a:hover {
+        color: #74b9ff;
+        text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+        .legal-disclaimer-box {
+            font-size: 0.75rem;
+            text-align: center;
+        }
+    }
+</style>
+
+<style>
+    .site-footer {
+        background: #fdfdfd;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 1px solid #eaeaea;
+        margin-top: 60px;
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+    }
+
+    .footer-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .footer-brand {
+        font-weight: 800;
+        color: #2d3436;
+        margin-bottom: 5px;
+        font-size: 1.4rem;
+        letter-spacing: -0.5px;
+    }
+
+    .footer-brand span {
+        color: #0984e3; /* "Nedir" kısmını vurgulamak için mavi renk */
+    }
+
+    .legal-disclaimer-box {
+        max-width: 750px;
+        margin: 20px auto;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        background-color: #f1f2f6; /* Daha modern bir gri tonu */
+        color: #2f3640;
+        padding: 15px 25px;
+        border-radius: 8px;
+        border-left: 4px solid #0984e3;
+        text-align: justify;
+    }
+
+    .footer-credits {
+        font-size: 0.78rem;
+        color: #b2bec3;
+        margin-top: 20px;
+    }
+
+    .footer-credits a {
+        color: #636e72;
+        text-decoration: underline;
+    }
+</style>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            Ne <span>Nedir?</span> | Gelecek Sözlüğü
+        </div>
+        <p style="color: #636e72; font-size: 0.9rem;">NeNedir.com Bilgi Kütüphanesi</p>
+        
+        <div class="legal-disclaimer-box">
+            <strong>YASAL BİLGİLENDİRME:</strong> Bu sitede sunulan içerikler, karmaşık gelecek teknolojilerini ve ekonomik kavramları herkesin anlayabileceği şekilde özetleyen bir "Ne Nedir?" rehberidir. Bilgiler eğitim amaçlıdır; yatırım, tıbbi tedavi veya kesin bilimsel veri kaynağı olarak kullanılmamalıdır.
+        </div>
+
+        <div class="footer-credits">
+            © 2026 Tüm Hakları Saklıdır. | Görsel Destek: <a href="https://fontawesome.com" target="_blank" rel="noopener">FontAwesome</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
